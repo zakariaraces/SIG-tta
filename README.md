@@ -6,6 +6,14 @@ Prototype développé dans le cadre du Datathon TTA — Forum Data (HCP). Il com
 
 > **Statut des données : simulation.** Les 46 communes de la base opérationnelle ne constituent ni un recensement exhaustif ni des mesures communales officielles. Les résultats ne doivent pas être utilisés comme diagnostic administratif validé. Le classeur de référence comporte des données provinciales attribuées au RGPH 2024 (HCP) et des indicateurs de départ dont la signification reste à confirmer.
 
+## Captures d'écran
+
+![Carte interactive](screenshots/01-carte.png)
+
+![Classement](screenshots/02-classement.png)
+
+![Simulation et budget](screenshots/04-simulation-budget.png)
+
 ## Fonctionnalités
 
 - Tableau de bord Streamlit (interface principalement en arabe), filtres par province et milieu.

@@ -1,0 +1,47 @@
+﻿code_hcp,nom_commune,province,milieu,lat,lon,pop_totale,taux_pauvrete,taux_analphabetisme,taux_abandon_scolaire,taux_chomage,nb_ecoles_primaires,nb_ecoles_satellites,nb_colleges_lycees,nb_dar_talib_bus,nb_dr_csr1,nb_csr2_hopitaux,nb_medecins_infirmiers,pente_moy_deg,taux_pistes_non_revetues
+TTA.TNG.001,Al Manzla,Tanger-Assilah,Rural,35.588,-5.825,6200,18.9,39.5,7.8,18.0,2,7,1,2,1,0,4,10.5,48.0
+TTA.TNG.002,Assilah,Tanger-Assilah,Urbain,35.4652,-6.0342,41000,6.8,19.8,3.0,15.2,11,1,7,3,2,1,62,4.0,9.0
+TTA.TNG.003,Dar Chaoui,Tanger-Assilah,Rural,35.5333,-5.7167,7900,16.2,36.8,6.5,17.5,3,8,1,2,1,0,5,11.0,42.0
+TTA.TNG.004,Hjar Ennhal,Tanger-Assilah,Rural,35.615,-5.775,8600,17.5,38.0,7.1,18.2,3,9,1,2,1,0,4,12.5,52.0
+TTA.TNG.005,Tanger,Tanger-Assilah,Urbain,35.7595,-5.834,1275000,4.2,13.5,2.1,14.5,96,3,62,18,14,4,980,5.5,6.0
+TTA.MDF.001,Allyene,M'diq-Fnideq,Rural,35.7333,-5.4,8400,15.4,34.2,6.0,18.5,3,9,1,2,1,0,5,19.0,54.0
+TTA.MDF.002,Belyounech,M'diq-Fnideq,Rural,35.9083,-5.4056,5800,19.2,38.6,7.9,19.0,2,6,0,1,1,0,3,24.0,68.0
+TTA.MDF.003,Fnideq,M'diq-Fnideq,Urbain,35.8489,-5.3572,89000,5.4,15.8,2.5,16.4,15,0,10,3,2,1,82,16.5,8.0
+TTA.MDF.004,M'diq,M'diq-Fnideq,Urbain,35.6858,-5.3253,68000,4.5,15.2,2.2,15.8,17,1,12,4,2,1,95,14.0,7.5
+TTA.MDF.005,Martil,M'diq-Fnideq,Urbain,35.6167,-5.275,74000,5.8,17.0,2.7,16.9,14,0,9,3,2,0,74,5.0,6.5
+TTA.TET.001,Al Kharroub,Tétouan,Rural,35.4333,-5.5667,5500,27.6,48.8,12.4,21.2,2,11,0,1,0,0,2,23.0,78.0
+TTA.TET.002,Bni Harchen,Tétouan,Rural,35.4833,-5.5333,9100,23.5,45.2,10.2,20.8,3,12,1,2,1,0,4,21.0,66.0
+TTA.TET.003,Bni Leit,Tétouan,Rural,35.3833,-5.35,6400,28.8,49.5,13.6,21.5,2,14,1,2,1,0,3,25.5,76.0
+TTA.TET.004,Oued Laou,Tétouan,Urbain,35.4486,-5.0981,14500,11.5,27.0,4.6,19.5,5,3,2,2,1,0,14,9.0,24.0
+TTA.TET.005,Tétouan,Tétouan,Urbain,35.5711,-5.3724,445000,5.2,16.5,2.4,17.2,62,2,46,11,8,2,520,14.5,8.5
+TTA.TET.006,Zinat,Tétouan,Rural,35.5333,-5.45,7200,22.0,43.0,9.5,20.0,3,10,1,2,1,0,4,22.5,64.0
+TTA.FAH.001,Anjra,Fahs-Anjra,Rural,35.6667,-5.5167,18400,13.8,33.0,5.6,17.5,5,12,2,3,1,1,10,18.5,55.0
+TTA.FAH.002,Ksar Al Majaz,Fahs-Anjra,Rural,35.84,-5.56,14200,11.2,29.5,4.5,15.5,4,10,2,2,1,1,8,14.0,42.0
+TTA.FAH.003,Ksar Sghir,Fahs-Anjra,Rural,35.8472,-5.5611,11800,14.2,34.5,5.8,16.0,4,8,1,2,1,0,6,15.0,46.0
+TTA.FAH.004,Taghramt,Fahs-Anjra,Rural,35.7833,-5.4667,10600,17.4,38.8,8.4,18.0,3,9,1,2,1,0,5,19.5,58.0
+TTA.LAR.001,Bni Arous,Larache,Rural,35.3,-5.6333,12200,22.6,45.8,9.2,21.5,3,13,1,2,1,0,5,17.0,62.0
+TTA.LAR.002,Bou Jedyane,Larache,Rural,35.0667,-5.75,14100,21.0,43.5,9.6,21.0,4,14,1,2,1,1,6,11.5,52.0
+TTA.LAR.003,Ksar El Kébir,Larache,Urbain,35.0017,-5.9053,139000,8.2,23.8,3.7,19.4,35,1,21,5,3,1,148,4.5,11.0
+TTA.LAR.004,Larache,Larache,Urbain,35.1932,-6.1557,146000,6.9,21.2,3.2,18.5,38,1,24,6,4,1,175,6.5,10.0
+TTA.LAR.005,Rissana Chamalia,Larache,Rural,35.15,-6.0,10800,19.5,41.0,8.3,20.2,4,11,1,2,1,0,5,9.5,49.0
+TTA.LAR.006,Tazroute,Larache,Rural,35.26,-5.55,7600,26.8,49.8,12.5,22.0,2,10,0,1,1,0,3,21.5,72.0
+TTA.OUZ.001,Ain Beida,Ouezzane,Rural,34.9,-5.4833,13500,26.5,49.6,11.5,22.2,4,12,1,2,1,0,5,20.5,65.0
+TTA.OUZ.002,Masmouda,Ouezzane,Rural,34.9333,-5.6167,11900,24.8,47.5,10.8,21.8,4,13,1,2,1,0,4,22.5,69.0
+TTA.OUZ.003,Mokrisset,Ouezzane,Rural,34.9083,-5.3444,12200,25.4,48.2,10.2,22.0,3,12,1,2,1,0,5,21.0,66.0
+TTA.OUZ.004,Ouezzane,Ouezzane,Urbain,34.7972,-5.5822,67000,8.0,22.5,3.4,19.8,19,1,12,4,2,1,78,12.0,12.5
+TTA.OUZ.005,Sidi Bousber,Ouezzane,Rural,34.6833,-5.5667,11400,27.9,51.4,13.0,22.8,3,13,1,2,1,0,4,19.5,70.0
+TTA.OUZ.006,Zoumi,Ouezzane,Rural,34.8031,-5.3428,43500,23.2,46.2,9.5,22.4,8,28,3,4,3,1,14,22.0,68.0
+TTA.CHE.001,Bab Berred,Chefchaouen,Rural,35.0111,-4.9,27500,28.4,49.0,10.8,23.0,6,24,2,3,2,1,8,27.5,76.0
+TTA.CHE.002,Bni Ahmed Cherqia,Chefchaouen,Rural,34.8667,-5.15,20200,31.0,52.6,13.2,23.2,5,22,2,3,1,1,7,27.0,78.0
+TTA.CHE.003,Bni Salah,Chefchaouen,Rural,35.0667,-5.0333,12800,34.2,55.2,15.2,23.5,3,18,1,2,1,0,4,28.5,80.0
+TTA.CHE.004,Chefchaouen,Chefchaouen,Urbain,35.1714,-5.2697,51000,7.6,21.0,3.0,18.8,13,1,10,4,2,1,64,21.0,14.0
+TTA.CHE.005,Steha,Chefchaouen,Rural,35.35,-5.0333,13400,25.9,47.5,11.6,22.5,3,14,1,2,1,1,6,25.0,73.0
+TTA.CHE.006,Tamorot,Chefchaouen,Rural,34.9333,-4.7833,27000,36.5,57.8,15.9,24.2,5,28,1,2,1,0,5,30.0,84.0
+TTA.HOC.001,Abdelghaya Souahel,Al Hoceïma,Rural,34.8833,-4.5667,27200,31.2,53.6,14.4,24.5,6,26,2,3,2,0,6,29.5,82.0
+TTA.HOC.002,Ajdir,Al Hoceïma,Urbain,35.1933,-3.895,11500,8.5,25.0,4.4,21.0,4,1,2,1,1,0,15,11.0,15.0
+TTA.HOC.003,Al Hoceïma,Al Hoceïma,Urbain,35.2472,-3.9322,50225,5.0,17.2,2.3,19.2,16,1,12,4,2,1,132,15.5,9.5
+TTA.HOC.004,Bni Bouayach,Al Hoceïma,Urbain,35.1833,-3.95,42500,7.9,24.4,4.1,22.0,11,1,7,2,1,1,42,13.5,14.0
+TTA.HOC.005,Bni Boufrah,Al Hoceïma,Rural,35.125,-4.325,11100,24.6,46.0,10.0,23.5,3,15,1,2,1,0,4,25.0,72.0
+TTA.HOC.006,Imzouren,Al Hoceïma,Urbain,35.1456,-3.8517,41000,7.4,23.5,3.9,21.5,11,1,8,3,1,1,46,12.0,13.0
+TTA.HOC.007,Taghzout,Al Hoceïma,Rural,34.865,-4.435,6900,35.4,56.8,16.6,25.0,1,12,0,1,0,0,2,31.0,86.0
+TTA.HOC.008,Targuist,Al Hoceïma,Urbain,34.9419,-4.3144,27000,9.5,29.2,5.6,22.5,8,4,4,2,1,1,33,18.0,18.0

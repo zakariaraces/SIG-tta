@@ -1,94 +1,51 @@
-# SIG TTA — Territorial Decision Support System
+# Système d'Information Géographique et d'Aide à la Décision (SIG TTA)
 
-**Analyse spatiale des disparités d'accès à la santé et à l'éducation — Tanger-Tétouan-Al Hoceïma.**
+## Analyse des Disparités Spatiales d'Accès à la Santé et à l'Éducation — Région Tanger-Tétouan-Al Hoceïma
 
-Prototype développé dans le cadre du Datathon TTA — Forum Data (HCP). Il combine analyse multicritère, cartographie interactive et optimisation budgétaire pour explorer les priorités d'investissement public.
+### 1. Présentation du Projet
 
-> **Statut des données : simulation.** Les 46 communes de la base opérationnelle ne constituent ni un recensement exhaustif ni des mesures communales officielles. Les résultats ne doivent pas être utilisés comme diagnostic administratif validé. Le classeur de référence comporte des données provinciales attribuées au RGPH 2024 (HCP) et des indicateurs de départ dont la signification reste à confirmer.
+Ce projet propose une plateforme analytique et cartographique dédiée au diagnostic des disparités territoriales et à l'aide à la décision publique dans la région **Tanger-Tétouan-Al Hoceïma (TTA)** (couvrant **146 communes** et les provinces/préfectures de la région).
 
-## Captures d'écran
+Le système repose sur trois indices synthétiques complémentaires :
 
-![Carte interactive](screenshots/01-carte.png)
+* **ISEV** (*Indice Synthétique d'Équipement et de Vulnérabilité*)
+* **ISPE** (*Indice Synthétique de Priorité Éducative*)
+* **ISGPE** (*Indice Synthétique Global de Priorité et d'Équipement*)
 
-![Classement](screenshots/02-classement.png)
+Il intègre également une analyse spatiale avancée (distances aux équipements, diagrammes de Voronoï, couverture territoriale) ainsi qu'un module de simulation d'impact des projets et d'allocation budgétaire optimale, complété par une analyse de sensibilité (`sensibilite_tta.py`).
 
-![Simulation et budget](screenshots/04-simulation-budget.png)
+### 2. Note Méthodologique sur les Données
 
-## Fonctionnalités
+Le système combine la base communale mise à jour (`146 communes`) avec des couches externes issues d'**OpenStreetMap (OSM)** et de **data.gov.ma** :
 
-- Tableau de bord Streamlit (interface principalement en arabe), filtres par province et milieu.
-- Scores ISEV, ISPE et ISGPE (0–100), pondérations modifiables, classement et diagnostic.
-- Distances Haversine, recherche du voisin équipé par cKDTree, distance d'accès modélisée, cellules de Voronoï et cartes Folium.
-- Simulation de nouveaux équipements, personnel, transport scolaire, pistes et pauvreté ; comparaison avant/après.
-- Allocation budgétaire par programmation linéaire mixte (SciPy MILP), repli glouton.
-- Analyse de sensibilité (uniforme, normale, Dirichlet), corrélation de Spearman et stabilité du Top 5.
-- Import/export CSV et Excel, édition de données et rapport HTML.
+1. **Base communale opérationnelle (`base_communes_tta.csv`) :**
+   Base consolidée sur les **146 communes** de la région TTA, mise à jour avec les équipements de santé et d'éducation intégrés depuis l'application (`app_logiciel_tta.py`) avec sauvegarde automatique (`.bak`) avant chaque enregistrement.
 
-## Démarrage local
+2. **Couches géographiques et contrôle qualité (`build_region_tta.py` & `rapport_qa_region_tta.txt`) :**
+   Les limites régionales, provinciales et communales sont générées et vérifiées en `EPSG:4326` avec validation géométrique et rapport qualité (`rapport_qa_region_tta.txt`).
 
-Depuis la racine du dépôt, avec Python 3.10+ :
+3. **Collecte et mise à jour automatisée (`maj_donnees_tta.py`) :**
+   Permet de récupérer et mettre à jour les données santé/éducation depuis OSM (via Overpass API) et les jeux de données ouverts pertinents depuis `data.gov.ma` (via CKAN API) vers `donnees_tta/` (`sante_osm_tta.csv`, `education_osm_tta.csv`, `synthese_tta.xlsx`, `catalogue_data_gov_ma.csv`).
+
+### 3. Structure du Dépôt
+
+* `app_logiciel_tta.py` : Application principale SIG et moteur de calcul des indices, cartes, fusions externes et simulations.
+* `sensibilite_tta.py` : Analyse de sensibilité et de robustesse des pondérations.
+* `base_communes_tta.csv` : Base de données communale (146 communes) mise à jour et utilisée par l'application.
+* `build_region_tta.py` : Script de génération et de contrôle qualité des couches géographiques TTA.
+* `maj_donnees_tta.py` : Script de collecte/mise à jour des données OSM et `data.gov.ma`.
+* `region_tta.geojson` : Contour géographique de la région TTA (EPSG:4326).
+* `provinces_tta.geojson` : Découpage des provinces/préfectures de la région TTA (EPSG:4326).
+* `communes_tta.geojson` : Découpage des 146 communes de la région TTA (EPSG:4326).
+* `rapport_qa_region_tta.txt` : Rapport de vérification géométrique et de cohérence des couches spatiales.
+* `donnees_tta/` : Données collectées/exportées (`sante_osm_tta.csv`, `education_osm_tta.csv`, `synthese_tta.xlsx`, etc.).
+* `carte_sig_tta.html` : Carte interactive générée par le système.
+* `rapport_complet_sig_tta.html` : Rapport analytique complet exporté.
+* `resultats_sig_tta.csv` / `resultats_sig_tta.xlsx` : Tableaux des résultats et classements communaux.
+* `requirements.txt` : Dépendances Python nécessaires à l'exécution.
+
+### 4. Installation et Exécution
 
 ```bash
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m streamlit run app_logiciel_tta.py
-```
-
-Lancer les tests du moteur (après installation des dépendances) :
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Utiliser le mode de démonstration sécurisé dans la barre latérale pour limiter les modifications à la session. L'application peut autrement écrire dans la base CSV locale. Les cartes HTML utilisent des ressources web et nécessitent une connexion pour afficher les fonds et bibliothèques distants.
-
-## Méthodologie
-
-1. Validation des données, normalisation min-max et calcul des distances modélisées.
-2. ISEV : moyenne pondérée de six critères de privation (pauvreté, distances santé/éducation, analphabétisme, chômage, manque de centres de santé), avec indicateurs personnalisables.
-3. ISPE : normalisation du rapport demande sociale / offre d'équipements, multiplié par la friction d'accès.
-4. ISGPE : 50 % consensus de rangs percentiles (mélange ISEV/ISPE par alpha) + 50 % moyenne géométrique des deux scores.
-5. Classes : critique ≥70 ; priorité élevée ≥50 ; fragile ≥30 ; bonne couverture <30.
-
-L'optimiseur maximise la somme des rendements sociaux estimés des options sous contraintes de budget et de nombre de projets par commune ; il recalcule ensuite les scores des interventions combinées. Les effets sont simulés, non causaux.
-
-## Résultats de référence (simulation)
-
-| Indicateur | Valeur |
-|---|---:|
-| Communes / provinces et préfectures | 46 / 8 |
-| ISGPE moyen | 36,34 |
-| ISGPE moyen rural / urbain | 50,05 / 10,63 |
-| Communes critiques | 3 (6,52 %) |
-| Spearman moyen (200 scénarios uniformes, ±50 %, seed 0) | 0,999 |
-| Jaccard Top 5 moyen (mêmes paramètres) | 0,853 |
-
-Les trois scores ont été recalculés avec les poids par défaut et concordent exactement avec le CSV fourni. Voir [notes de préparation et limites](docs/VALIDATION.md).
-
-## Organisation du dépôt
-
-```text
-app_logiciel_tta.py                       # Application et moteur principal
-sensibilite_tta.py                        # Module d'analyse de sensibilité
-base_communes_tta.csv                     # Base communale estimative
-region_tta.geojson                        # Contour indicatif généré
-generate_region_tta.py                    # Génération reproductible du contour
-resultats_sig_tta.csv / .xlsx              # Résultats exportés
-carte_sig_tta.html                        # Carte interactive exportée
-rapport_complet_sig_tta.html              # Rapport exporté
-requirements.txt                         # Dépendances
-docs/                                     # Documentation et notes de validation
-tests/                                    # Tests du moteur
-```
-
-## Limites et provenance
-
-- Le classeur de référence fourni aux auteurs, non inclus dans ce dépôt public, cite le rapport régional [RGPH 2024 — HCP](https://m.hcp.ma/file/244113). Cette attribution est issue du classeur, sans vérification indépendante ici.
-- Le contour géographique est construit à partir de points d'ancrage manuels interpolés : il ne s'agit pas de limites administratives officielles. Les cellules de Voronoï ne représentent pas les limites des communes.
-- Les distances sont des approximations, pas des itinéraires routiers mesurés ; les indices sont relatifs à l'échantillon et sensibles à sa composition.
-- Les colonnes `ind_07` à `ind_19` du classeur de référence sont explicitement non confirmées ; quatre contrôles démographiques provinciaux signalent des dépassements à vérifier.
-- Aucun modèle de machine learning prédictif n'est revendiqué : le cœur est une méthode multicritère et d'optimisation.
-
-Les auteurs doivent vérifier les droits de diffusion du code et des données. Le classeur de référence est conservé hors du dépôt public en attendant cette vérification.
+pip install -r requirements.txt
+streamlit run app_logiciel_tta.py

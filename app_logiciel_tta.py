@@ -252,16 +252,25 @@ def clip_halfplane(poly: np.ndarray, p_i: np.ndarray, p_j: np.ndarray) -> np.nda
     return np.array(out) if len(out) >= 3 else np.empty((0, 2))
 
 
+REGION_FILE = "region_tta.geojson"
+
+
 def _load_region():
     if not HAS_GEO:
         return None
-    if os.path.exists("region_tta.geojson"):
+    if os.path.exists(REGION_FILE):
         try:
-            gdf = gpd.read_file("region_tta.geojson")
-            return gdf.geometry.union_all() if hasattr(gdf.geometry, "union_all") else gdf.geometry.unary_union
+            from shapely.validation import make_valid
+            gdf = gpd.read_file(REGION_FILE)
+            if gdf.crs is not None and gdf.crs.to_epsg() != 4326:
+                gdf = gdf.to_crs(4326)                       # التطبيق يفترض lon/lat بالدرجات
+            gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
+            if len(gdf):
+                geom = gdf.geometry.union_all() if hasattr(gdf.geometry, "union_all") else gdf.geometry.unary_union
+                return geom if geom.is_valid else make_valid(geom)
         except Exception:
             pass
-    if len(FRONTIERE_TTA) >= 3:
+    if len(FRONTIERE_TTA) >= 3:                              # احتياط موجود، دون تغيير
         try:
             return SPoly(FRONTIERE_TTA)
         except Exception:

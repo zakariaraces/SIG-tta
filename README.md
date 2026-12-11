@@ -14,9 +14,15 @@ Le système repose sur trois indices synthétiques complémentaires :
 
 Il intègre également une analyse spatiale avancée (distances aux équipements, diagrammes de Voronoï, couverture territoriale) ainsi qu'un module de simulation d'impact des projets et d'allocation budgétaire optimale, complété par une analyse de sensibilité (`sensibilite_tta.py`).
 
-### 2. Note Méthodologique sur les Données
+### 2. Captures d'écran
 
-Le système combine la base communale mise à jour (`146 communes`) avec des couches externes issues d'**OpenStreetMap (OSM)** et de **data.gov.ma** :
+> **Note :** Les captures ci-dessous illustrent l'interface et la cartographie du système (à vérifier selon les noms exacts présents dans le dossier `screenshots/`).
+
+![Tableau de bord et cartographie SIG TTA](screenshots/04-simulation-budget.png)
+
+### 3. Note Méthodologique sur les Données
+
+Le système combine la base communale mise à jour (**146 communes**) avec des couches externes issues d'**OpenStreetMap (OSM)** et de **data.gov.ma** :
 
 1. **Base communale opérationnelle (`base_communes_tta.csv`) :**
    Base consolidée sur les **146 communes** de la région TTA, mise à jour avec les équipements de santé et d'éducation intégrés depuis l'application (`app_logiciel_tta.py`) avec sauvegarde automatique (`.bak`) avant chaque enregistrement.
@@ -27,7 +33,7 @@ Le système combine la base communale mise à jour (`146 communes`) avec des cou
 3. **Collecte et mise à jour automatisée (`maj_donnees_tta.py`) :**
    Permet de récupérer et mettre à jour les données santé/éducation depuis OSM (via Overpass API) et les jeux de données ouverts pertinents depuis `data.gov.ma` (via CKAN API) vers `donnees_tta/` (`sante_osm_tta.csv`, `education_osm_tta.csv`, `synthese_tta.xlsx`, `catalogue_data_gov_ma.csv`).
 
-### 3. Structure du Dépôt
+### 4. Structure du Dépôt
 
 * `app_logiciel_tta.py` : Application principale SIG et moteur de calcul des indices, cartes, fusions externes et simulations.
 * `sensibilite_tta.py` : Analyse de sensibilité et de robustesse des pondérations.
@@ -39,12 +45,13 @@ Le système combine la base communale mise à jour (`146 communes`) avec des cou
 * `communes_tta.geojson` : Découpage des 146 communes de la région TTA (EPSG:4326).
 * `rapport_qa_region_tta.txt` : Rapport de vérification géométrique et de cohérence des couches spatiales.
 * `donnees_tta/` : Données collectées/exportées (`sante_osm_tta.csv`, `education_osm_tta.csv`, `synthese_tta.xlsx`, etc.).
+* `screenshots/` : Captures d'écran de l'interface et des visualisations.
 * `carte_sig_tta.html` : Carte interactive générée par le système.
 * `rapport_complet_sig_tta.html` : Rapport analytique complet exporté.
 * `resultats_sig_tta.csv` / `resultats_sig_tta.xlsx` : Tableaux des résultats et classements communaux.
 * `requirements.txt` : Dépendances Python nécessaires à l'exécution.
 
-### 4. Installation et Exécution
+### 5. Installation et Exécution
 
 ```bash
 pip install -r requirements.txt

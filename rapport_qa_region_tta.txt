@@ -1,0 +1,49 @@
+========================================================================
+ RAPPORT DE CONTRÔLE QUALITÉ — region_tta
+========================================================================
+
+[1] CSV
+  lignes : 146 (attendu 146) -> OK
+  colonnes : 20 (attendu 20) -> OK
+  provinces : conforme
+  milieu : conforme
+  codes_hcp dupliqués : aucun
+  valeurs manquantes : 0
+
+[2] APPARIEMENT (mode : topojson)
+  source géométrique : data route.topojson (146 entités)
+  communes appariées : 146 / 146  (par méthode : {'code': 146})
+  géométries TopoJSON inutilisées : 0
+  aucune commune non appariée
+
+[3] GÉOMÉTRIES
+  CRS communes : EPSG:4326  | région : EPSG:4326  | provinces : EPSG:4326
+  géométries invalides corrigées (make_valid/buffer(0)) : 0
+  géométries nulles/vides remplacées : 0
+  communes : 146 entités, nulles/vides/invalides restantes = 0 -> OK
+  provinces : 8 entités, nulles/vides/invalides restantes = 0 -> OK
+  region : 1 entités, nulles/vides/invalides restantes = 0 -> OK
+  type de la région : MultiPolygon
+  emprise région (lon/lat) : -6.2431, 34.5049 -> -3.8032, 35.9225
+  superficie région : 16 153 km²
+  trous restants dans le contour : 0
+
+[4] COHÉRENCE lat/lon <-> polygone : 144 / 146 points dans leur commune
+  points hors de leur polygone (distance km, code, nom) — 10 plus éloignés :
+     -    0.1 km  15110109  Gueznaia
+     -    0.1 km  10510303  Bni Gmil
+
+[5] AGRÉGATS PAR PROVINCE
+      province  n_communes  n_rural  n_urbain pop_totale  taux_pauvrete  taux_chomage
+    Al Hoceïma          36       31         5    371 527          18.84         23.27
+   Chefchaouen          28       27         1    412 713          23.69         18.19
+    Fahs-Anjra           7        7         0    100 789          20.01         16.33
+       Larache          19       17         2    510 211          15.59         19.81
+  M'diq-Fnideq           5        2         3    254 064           5.91         16.55
+      Ouezzane          17       16         1    274 577          20.83         25.65
+Tanger-Assilah          12        9         3  1 494 413           5.54         14.68
+       Tétouan          22       20         2    611 928          10.81         18.92
+
+  région : 146 communes, population = 4 030 222
+  taux régionaux pondérés par la population : taux_pauvrete=12.12, taux_analphabetisme=22.07, taux_abandon_scolaire=5.29, taux_chomage=18.03
+========================================================================
